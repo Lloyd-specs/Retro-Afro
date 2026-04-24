@@ -486,11 +486,11 @@
             </div>
             <div class="form-group" style="margin-bottom:16px;">
               <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Téléphone</label>
-              <input type="tel" id="set-phone" value="+237 6XX XXX XXX" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
+              <input type="tel" id="set-phone" value="+237 6 72 00 89 84" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
             </div>
             <div class="form-group" style="margin-bottom:16px;">
               <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Email</label>
-              <input type="email" id="set-email" value="contact@elegancemixte.cm" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
+              <input type="email" id="set-email" value="Carly.nasir1826@carpkingdom.com" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
             </div>
             <div class="form-group" style="margin-bottom:16px;">
               <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Adresse</label>
@@ -586,15 +586,15 @@
     ];
 
     // ========== DATA ACCESS ==========
-    function getBookings() { return JSON.parse(localStorage.getItem('elegance_bookings') || '[]'); }
-    function saveBookings(b) { localStorage.setItem('elegance_bookings', JSON.stringify(b)); }
-    function getMessages() { return JSON.parse(localStorage.getItem('elegance_messages') || '[]'); }
-    function saveMessages(m) { localStorage.setItem('elegance_messages', JSON.stringify(m)); }
+    function getBookings() { return JSON.parse(localStorage.getItem('retroafro_bookings') || '[]'); }
+    function saveBookings(b) { localStorage.setItem('retroafro_bookings', JSON.stringify(b)); }
+    function getMessages() { return JSON.parse(localStorage.getItem('retroafro_messages') || '[]'); }
+    function saveMessages(m) { localStorage.setItem('retroafro_messages', JSON.stringify(m)); }
     function getServices() {
-      const custom = localStorage.getItem('elegance_services');
+      const custom = localStorage.getItem('retroafro_services');
       return custom ? JSON.parse(custom) : [...DEFAULT_SERVICES];
     }
-    function saveServices(s) { localStorage.setItem('elegance_services', JSON.stringify(s)); }
+    function saveServices(s) { localStorage.setItem('retroafro_services', JSON.stringify(s)); }
 
     function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 
@@ -892,8 +892,8 @@
 
     function resetAllData() {
       if (!confirm('Êtes-vous sûr ? Cette action supprimera toutes les réservations et messages.')) return;
-      localStorage.removeItem('elegance_bookings');
-      localStorage.removeItem('elegance_messages');
+      localStorage.removeItem('retroafro_bookings');
+      localStorage.removeItem('retroafro_messages');
       refresh();
       showToast('Données réinitialisées');
     }
