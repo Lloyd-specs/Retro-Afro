@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Retro Afro — Administration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --clr-primary: #6B3A2A;
+      --clr-primary-light: #8B5E3C;
+      --clr-accent: #C4873B;
+      --clr-bg: #F4F0EB;
+      --clr-sidebar: #2C2420;
+      --clr-white: #FFFFFF;
+      --clr-card: #FFFFFF;
+      --clr-text: #3D3330;
+      --clr-text-light: #7A6E68;
+      --clr-border: #E8E0D8;
+      --clr-success: #2D6A4F;
+      --clr-warning: #E9A820;
+      --clr-error: #9B2226;
+      --clr-info: #2563EB;
+      --font: 'Outfit', system-ui, sans-serif;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --radius: 10px;
+      --transition: 0.25s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--clr-bg); color: var(--clr-text); min-height: 100vh; display: flex; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: var(--clr-sidebar);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar-header h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--clr-accent);
+    }
+
+    .sidebar-header small {
+      font-size: 0.7rem;
+      font-weight: 300;
+      opacity: 0.5;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .sidebar-nav { padding: 16px 12px; flex: 1; }
+
+    .sidebar-nav button {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+      transition: var(--transition);
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+
+    .sidebar-nav button:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .sidebar-nav button.active { color: #fff; background: var(--clr-primary); }
+
+    .sidebar-nav button .badge {
+      margin-left: auto;
+      background: var(--clr-error);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.75rem;
+      opacity: 0.4;
+    }
+
+    .sidebar-footer a {
+      color: var(--clr-accent);
+      text-decoration: none;
+      opacity: 1;
+    }
+
+    /* MAIN CONTENT */
+    .main { margin-left: 240px; flex: 1; min-height: 100vh; }
+
+    .topbar {
+      background: var(--clr-white);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--clr-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar h2 { font-size: 1.3rem; font-weight: 700; }
+    .topbar-date { font-size: 0.85rem; color: var(--clr-text-light); }
+
+    .content { padding: 32px; }
+
+    /* CARDS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--clr-card);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--clr-border);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--clr-text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+    }
+
+    .stat-card .stat-sub {
+      font-size: 0.8rem;
+      color: var(--clr-text-light);
+      margin-top: 4px;
+    }
+
+    /* TABLE */
+    .card {
+      background: var(--clr-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--clr-border);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .card-header h3 { font-size: 1.1rem; font-weight: 600; }
+
+    .card-actions { display: flex; gap: 8px; }
+
+    .btn-sm {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: var(--font);
+    }
+
+    .btn-sm-primary { background: var(--clr-primary); color: #fff; }
+    .btn-sm-primary:hover { background: var(--clr-primary-light); }
+    .btn-sm-outline { background: none; border: 1.5px solid var(--clr-border); color: var(--clr-text); }
+    .btn-sm-outline:hover { border-color: var(--clr-primary); color: var(--clr-primary); }
+    .btn-sm-danger { background: var(--clr-error); color: #fff; }
+    .btn-sm-danger:hover { opacity: 0.9; }
+    .btn-sm-success { background: var(--clr-success); color: #fff; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--clr-text-light);
+      background: var(--clr-bg);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    td {
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--clr-border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(196,135,59,0.03); }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-pending { background: rgba(233,168,32,0.12); color: var(--clr-warning); }
+    .status-confirmed { background: rgba(45,106,79,0.12); color: var(--clr-success); }
+    .status-cancelled { background: rgba(155,34,38,0.12); color: var(--clr-error); }
+    .status-completed { background: rgba(37,99,235,0.12); color: var(--clr-info); }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--clr-text-light);
+    }
+
+    .empty-state .empty-icon { font-size: 3rem; margin-bottom: 16px; }
+    .empty-state h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--clr-text); }
+    .empty-state p { font-size: 0.9rem; font-weight: 300; }
+
+    /* VIEW SECTIONS */
+    .admin-view { display: none; }
+    .admin-view.active { display: block; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--clr-white);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: var(--shadow-md);
+      transform: translateY(20px);
+      transition: var(--transition);
+    }
+
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal h3 { font-size: 1.2rem; margin-bottom: 20px; }
+
+    .modal .form-group { margin-bottom: 16px; }
+    .modal .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .modal .form-group input,
+    .modal .form-group select,
+    .modal .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--clr-border);
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+    }
+
+    .modal .form-group input:focus,
+    .modal .form-group select:focus {
+      outline: none;
+      border-color: var(--clr-accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      background: var(--clr-success);
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .sidebar { width: 60px; }
+      .sidebar-header h1, .sidebar-header small, .sidebar-nav button span, .sidebar-footer { display: none; }
+      .sidebar-nav button { justify-content: center; padding: 12px; }
+      .main { margin-left: 60px; }
+      .content { padding: 16px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      table { font-size: 0.8rem; }
+      td, th { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>Salon Retro Afro</h1>
+      <small>Administration</small>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="active" data-view="dashboard">
+        📊 <span>Tableau de bord</span>
+      </button>
+      <button data-view="bookings">
+        📅 <span>Réservations</span>
+        <span class="badge" id="pendingBadge" style="display:none;">0</span>
+      </button>
+      <button data-view="services">
+        ✂️ <span>Services</span>
+      </button>
+      <button data-view="messages">
+        ✉️ <span>Messages</span>
+      </button>
+      <button data-view="settings">
+        ⚙️ <span>Paramètres</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html">← Retour au site</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <h2 id="viewTitle">Tableau de bord</h2>
+      <div class="topbar-date" id="currentDate"></div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="admin-view active" id="view-dashboard">
+        <div class="stats-row" id="statsRow"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Prochaines réservations</h3>
+            <button class="btn-sm btn-sm-outline" onclick="switchView('bookings')">Voir tout →</button>
+          </div>
+          <div id="upcomingBookings"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Messages récents</h3>
+            <button class="btn-sm btn-sm-outline" onclick="switchView('messages')">Voir tout →</button>
+          </div>
+          <div id="recentMessages"></div>
+        </div>
+      </div>
+
+      <!-- ===== BOOKINGS ===== -->
+      <div class="admin-view" id="view-bookings">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">En attente</div>
+            <div class="stat-value" id="stat-pending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Confirmées</div>
+            <div class="stat-value" id="stat-confirmed">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Terminées</div>
+            <div class="stat-value" id="stat-completed">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Annulées</div>
+            <div class="stat-value" id="stat-cancelled">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Toutes les réservations</h3>
+            <div class="card-actions">
+              <select id="bookingFilter" class="btn-sm btn-sm-outline" style="padding:6px 12px; font-family: var(--font);">
+                <option value="all">Tous les statuts</option>
+                <option value="En attente">En attente</option>
+                <option value="Confirmée">Confirmées</option>
+                <option value="Terminée">Terminées</option>
+                <option value="Annulée">Annulées</option>
+              </select>
+            </div>
+          </div>
+          <div id="bookingsTable"></div>
+        </div>
+      </div>
+
+      <!-- ===== SERVICES ===== -->
+      <div class="admin-view" id="view-services">
+        <div class="card">
+          <div class="card-header">
+            <h3>Gestion des services</h3>
+            <button class="btn-sm btn-sm-primary" onclick="openServiceModal()">+ Ajouter un service</button>
+          </div>
+          <div id="servicesTable"></div>
+        </div>
+      </div>
+
+      <!-- ===== MESSAGES ===== -->
+      <div class="admin-view" id="view-messages">
+        <div class="card">
+          <div class="card-header">
+            <h3>Messages des clients</h3>
+            <button class="btn-sm btn-sm-outline" onclick="clearMessages()">Vider</button>
+          </div>
+          <div id="messagesTable"></div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="admin-view" id="view-settings">
+        <div class="card" style="max-width: 600px;">
+          <div class="card-header"><h3>Paramètres du salon</h3></div>
+          <div style="padding: 24px;">
+            <div class="form-group" style="margin-bottom:16px;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Nom du salon</label>
+              <input type="text" id="set-name" value="Salon Retro Afro" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Téléphone</label>
+              <input type="tel" id="set-phone" value="+237 6XX XXX XXX" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Email</label>
+              <input type="email" id="set-email" value="contact@elegancemixte.cm" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Adresse</label>
+              <input type="text" id="set-address" value="Quartier Bastos, Yaoundé" style="width:100%;padding:10px 14px;border:1.5px solid var(--clr-border);border-radius:6px;font-family:var(--font);font-size:0.9rem;">
+            </div>
+            <button class="btn-sm btn-sm-primary" onclick="saveSettings()">Enregistrer</button>
+
+            <hr style="margin: 32px 0; border: none; border-top: 1px solid var(--clr-border);">
+
+            <h4 style="margin-bottom: 12px; color: var(--clr-error);">Zone de danger</h4>
+            <p style="font-size:0.85rem; color:var(--clr-text-light); margin-bottom: 12px;">Réinitialiser toutes les données (réservations, messages). Cette action est irréversible.</p>
+            <button class="btn-sm btn-sm-danger" onclick="resetAllData()">Réinitialiser les données</button>
+
+            <hr style="margin: 32px 0; border: none; border-top: 1px solid var(--clr-border);">
+
+            <h4 style="margin-bottom: 12px;">Données de démonstration</h4>
+            <p style="font-size:0.85rem; color:var(--clr-text-light); margin-bottom: 12px;">Ajouter des réservations fictives pour tester le système.</p>
+            <button class="btn-sm btn-sm-outline" onclick="loadDemoData()">Charger les données de démo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE MODAL -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal">
+      <h3 id="serviceModalTitle">Ajouter un service</h3>
+      <div class="form-group">
+        <label>Nom du service *</label>
+        <input type="text" id="svc-name" placeholder="Ex: Tresses africaines">
+      </div>
+      <div class="form-group">
+        <label>Catégorie *</label>
+        <select id="svc-cat">
+          <option value="femme">Coiffure Femme</option>
+          <option value="homme">Coiffure Homme</option>
+          <option value="enfant">Enfants</option>
+          <option value="soins">Soins</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="svc-desc" rows="2" placeholder="Description courte du service"></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Prix min (FCFA) *</label>
+          <input type="number" id="svc-price" placeholder="5000">
+        </div>
+        <div class="form-group">
+          <label>Prix max (FCFA)</label>
+          <input type="number" id="svc-pricemax" placeholder="15000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Durée</label>
+        <input type="text" id="svc-duration" placeholder="Ex: 2h – 4h">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-sm btn-sm-outline" onclick="closeServiceModal()">Annuler</button>
+        <button class="btn-sm btn-sm-primary" onclick="saveService()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ========== DEFAULT SERVICES (same as index.html) ==========
+    const DEFAULT_SERVICES = [
+      { id: 1, cat:'femme', name:'Tresses africaines', desc:'Tresses collées, nattes, vanilles et styles traditionnels.', price:5000, priceMax:15000, duration:'2h – 4h', icon:'💫' },
+      { id: 2, cat:'femme', name:'Box braids', desc:'Tresses individuelles avec mèches synthétiques ou naturelles.', price:15000, priceMax:35000, duration:'4h – 7h', icon:'✨' },
+      { id: 3, cat:'femme', name:'Tissage complet', desc:'Pose de tissage sur tresses fermées.', price:10000, priceMax:50000, duration:'2h – 4h', icon:'👑' },
+      { id: 4, cat:'femme', name:'Défrisage', desc:'Lissage chimique avec produits professionnels.', price:8000, priceMax:15000, duration:'1h30 – 2h', icon:'🪮' },
+      { id: 5, cat:'femme', name:'Coloration', desc:'Couleur complète, mèches ou balayage.', price:10000, priceMax:25000, duration:'1h30 – 3h', icon:'🎨' },
+      { id: 6, cat:'femme', name:'Coupe femme', desc:'Coupe stylée avec brushing.', price:3000, priceMax:8000, duration:'45min – 1h', icon:'✂️' },
+      { id: 7, cat:'femme', name:'Brushing / Lissage', desc:'Brushing professionnel ou lissage au fer.', price:3000, priceMax:7000, duration:'45min – 1h30', icon:'💨' },
+      { id: 8, cat:'femme', name:'Cornrows', desc:'Tresses collées avec ou sans rajouts.', price:5000, priceMax:20000, duration:'1h30 – 3h', icon:'🌟' },
+      { id: 9, cat:'femme', name:'Crochet braids', desc:'Pose de mèches au crochet.', price:8000, priceMax:20000, duration:'2h – 3h', icon:'🧶' },
+      { id:10, cat:'homme', name:'Coupe classique homme', desc:'Coupe traditionnelle tondeuse et ciseaux.', price:1500, priceMax:3000, duration:'30min', icon:'💈' },
+      { id:11, cat:'homme', name:'Dégradé / Fade', desc:'Low, mid ou high fade.', price:2000, priceMax:5000, duration:'45min', icon:'📐' },
+      { id:12, cat:'homme', name:'Barbe & moustache', desc:'Taille et rasage avec serviette chaude.', price:1000, priceMax:3000, duration:'20min – 30min', icon:'🧔' },
+      { id:13, cat:'homme', name:'Dreadlocks homme', desc:'Création et entretien de locks.', price:5000, priceMax:15000, duration:'1h – 3h', icon:'🦁' },
+      { id:14, cat:'homme', name:'Coloration homme', desc:'Couleur ou mèches cheveux courts.', price:5000, priceMax:10000, duration:'45min – 1h', icon:'🎨' },
+      { id:15, cat:'enfant', name:'Coupe enfant', desc:'Coupe adaptée garçons et filles.', price:1000, priceMax:2500, duration:'20min – 30min', icon:'👧' },
+      { id:16, cat:'enfant', name:'Tresses enfant', desc:'Tresses douces et protectrices.', price:3000, priceMax:8000, duration:'1h – 2h', icon:'🎀' },
+      { id:17, cat:'soins', name:'Soin en profondeur', desc:'Masque nourrissant et hydratant.', price:5000, priceMax:10000, duration:'45min – 1h', icon:'🧴' },
+      { id:18, cat:'soins', name:'Traitement kératine', desc:'Lissage kératine longue durée.', price:15000, priceMax:30000, duration:'2h – 3h', icon:'💎' },
+      { id:19, cat:'soins', name:'Diagnostic capillaire', desc:'Analyse et recommandations gratuites.', price:0, priceMax:0, duration:'15min', icon:'🔬' },
+      { id:20, cat:'soins', name:'Shampoing & soin', desc:'Lavage professionnel avec après-shampoing.', price:2000, priceMax:4000, duration:'30min', icon:'🚿' },
+    ];
+
+    // ========== DATA ACCESS ==========
+    function getBookings() { return JSON.parse(localStorage.getItem('elegance_bookings') || '[]'); }
+    function saveBookings(b) { localStorage.setItem('elegance_bookings', JSON.stringify(b)); }
+    function getMessages() { return JSON.parse(localStorage.getItem('elegance_messages') || '[]'); }
+    function saveMessages(m) { localStorage.setItem('elegance_messages', JSON.stringify(m)); }
+    function getServices() {
+      const custom = localStorage.getItem('elegance_services');
+      return custom ? JSON.parse(custom) : [...DEFAULT_SERVICES];
+    }
+    function saveServices(s) { localStorage.setItem('elegance_services', JSON.stringify(s)); }
+
+    function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+    function formatDate(d) {
+      if (!d) return '—';
+      const date = new Date(d);
+      return date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // ========== VIEW SWITCHING ==========
+    function switchView(viewId) {
+      document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.sidebar-nav button').forEach(b => b.classList.remove('active'));
+
+      document.getElementById('view-' + viewId).classList.add('active');
+      document.querySelector(`[data-view="${viewId}"]`).classList.add('active');
+
+      const titles = { dashboard:'Tableau de bord', bookings:'Réservations', services:'Services', messages:'Messages', settings:'Paramètres' };
+      document.getElementById('viewTitle').textContent = titles[viewId] || viewId;
+
+      refresh();
+    }
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // ========== DASHBOARD ==========
+    function renderDashboard() {
+      const bookings = getBookings();
+      const messages = getMessages();
+      const services = getServices();
+      const pending = bookings.filter(b => b.statut === 'En attente').length;
+
+      // Stats
+      document.getElementById('statsRow').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Réservations totales</div>
+          <div class="stat-value">${bookings.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">En attente</div>
+          <div class="stat-value" style="color: var(--clr-warning);">${pending}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Messages</div>
+          <div class="stat-value">${messages.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Services actifs</div>
+          <div class="stat-value">${services.length}</div>
+        </div>
+      `;
+
+      // Upcoming bookings (last 5)
+      const upcoming = [...bookings].reverse().slice(0, 5);
+      if (upcoming.length === 0) {
+        document.getElementById('upcomingBookings').innerHTML = `
+          <div class="empty-state"><div class="empty-icon">📅</div><h3>Aucune réservation</h3><p>Les réservations du site apparaîtront ici.</p></div>
+        `;
+      } else {
+        document.getElementById('upcomingBookings').innerHTML = `<table><thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Heure</th><th>Statut</th></tr></thead><tbody>${
+          upcoming.map(b => `<tr>
+            <td><strong>${b.nom}</strong><br><small style="color:var(--clr-text-light)">${b.telephone}</small></td>
+            <td>${b.serviceName || '—'}</td>
+            <td>${b.date}</td>
+            <td>${b.heure}</td>
+            <td><span class="status-badge status-${statusClass(b.statut)}">${b.statut}</span></td>
+          </tr>`).join('')
+        }</tbody></table>`;
+      }
+
+      // Recent messages
+      const recent = [...messages].reverse().slice(0, 3);
+      if (recent.length === 0) {
+        document.getElementById('recentMessages').innerHTML = `
+          <div class="empty-state"><div class="empty-icon">✉️</div><h3>Aucun message</h3><p>Les messages du formulaire de contact apparaîtront ici.</p></div>
+        `;
+      } else {
+        document.getElementById('recentMessages').innerHTML = `<table><thead><tr><th>De</th><th>Sujet</th><th>Date</th></tr></thead><tbody>${
+          recent.map(m => `<tr>
+            <td><strong>${m.nom}</strong><br><small style="color:var(--clr-text-light)">${m.email}</small></td>
+            <td>${m.sujet}</td>
+            <td>${formatDate(m.dateCreation)}</td>
+          </tr>`).join('')
+        }</tbody></table>`;
+      }
+
+      // Badge
+      const badge = document.getElementById('pendingBadge');
+      if (pending > 0) { badge.style.display = 'inline'; badge.textContent = pending; }
+      else { badge.style.display = 'none'; }
+    }
+
+    function statusClass(s) {
+      const map = { 'En attente':'pending', 'Confirmée':'confirmed', 'Terminée':'completed', 'Annulée':'cancelled' };
+      return map[s] || 'pending';
+    }
+
+    // ========== BOOKINGS ==========
+    function renderBookings() {
+      const bookings = getBookings();
+      const filter = document.getElementById('bookingFilter').value;
+      const filtered = filter === 'all' ? bookings : bookings.filter(b => b.statut === filter);
+
+      // Stats
+      document.getElementById('stat-pending').textContent = bookings.filter(b => b.statut === 'En attente').length;
+      document.getElementById('stat-confirmed').textContent = bookings.filter(b => b.statut === 'Confirmée').length;
+      document.getElementById('stat-completed').textContent = bookings.filter(b => b.statut === 'Terminée').length;
+      document.getElementById('stat-cancelled').textContent = bookings.filter(b => b.statut === 'Annulée').length;
+
+      if (filtered.length === 0) {
+        document.getElementById('bookingsTable').innerHTML = `
+          <div class="empty-state"><div class="empty-icon">📅</div><h3>Aucune réservation</h3><p>Les réservations effectuées sur le site s'afficheront ici.</p></div>
+        `;
+        return;
+      }
+
+      document.getElementById('bookingsTable').innerHTML = `
+        <table>
+          <thead><tr><th>Client</th><th>Contact</th><th>Service</th><th>Date</th><th>Heure</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody>${[...filtered].reverse().map(b => `<tr>
+            <td><strong>${b.nom}</strong></td>
+            <td>${b.telephone}<br><small>${b.email || '—'}</small></td>
+            <td style="max-width:180px;">${b.serviceName || '—'}</td>
+            <td>${b.date}</td>
+            <td>${b.heure}</td>
+            <td><span class="status-badge status-${statusClass(b.statut)}">${b.statut}</span></td>
+            <td>
+              <select onchange="updateBookingStatus(${b.id}, this.value)" style="padding:4px 8px;border-radius:4px;border:1px solid var(--clr-border);font-family:var(--font);font-size:0.8rem;">
+                <option ${b.statut==='En attente'?'selected':''}>En attente</option>
+                <option ${b.statut==='Confirmée'?'selected':''}>Confirmée</option>
+                <option ${b.statut==='Terminée'?'selected':''}>Terminée</option>
+                <option ${b.statut==='Annulée'?'selected':''}>Annulée</option>
+              </select>
+              <button class="btn-sm btn-sm-danger" style="padding:4px 8px;margin-left:4px;font-size:0.7rem;" onclick="deleteBooking(${b.id})">✕</button>
+            </td>
+          </tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    document.getElementById('bookingFilter').addEventListener('change', renderBookings);
+
+    function updateBookingStatus(id, status) {
+      const bookings = getBookings();
+      const idx = bookings.findIndex(b => b.id === id);
+      if (idx !== -1) {
+        bookings[idx].statut = status;
+        saveBookings(bookings);
+        refresh();
+        showToast('Statut mis à jour : ' + status);
+      }
+    }
+
+    function deleteBooking(id) {
+      if (!confirm('Supprimer cette réservation ?')) return;
+      saveBookings(getBookings().filter(b => b.id !== id));
+      refresh();
+      showToast('Réservation supprimée');
+    }
+
+    // ========== SERVICES ==========
+    function renderServices() {
+      const services = getServices();
+      const catLabels = { femme:'Femme', homme:'Homme', enfant:'Enfant', soins:'Soins' };
+
+      document.getElementById('servicesTable').innerHTML = `
+        <table>
+          <thead><tr><th></th><th>Service</th><th>Catégorie</th><th>Prix (FCFA)</th><th>Durée</th><th>Actions</th></tr></thead>
+          <tbody>${services.map(s => `<tr>
+            <td style="font-size:1.4rem;">${s.icon || '✂️'}</td>
+            <td><strong>${s.name}</strong><br><small style="color:var(--clr-text-light)">${s.desc || ''}</small></td>
+            <td>${catLabels[s.cat] || s.cat}</td>
+            <td>${s.price === 0 ? 'Gratuit' : fmt(s.price) + (s.priceMax > s.price ? ' – ' + fmt(s.priceMax) : '')}</td>
+            <td>${s.duration || '—'}</td>
+            <td>
+              <button class="btn-sm btn-sm-outline" style="padding:4px 8px;font-size:0.75rem;" onclick="editService(${s.id})">Modifier</button>
+              <button class="btn-sm btn-sm-danger" style="padding:4px 8px;font-size:0.75rem;margin-left:4px;" onclick="deleteService(${s.id})">✕</button>
+            </td>
+          </tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    let editingServiceId = null;
+
+    function openServiceModal(id) {
+      editingServiceId = id || null;
+      document.getElementById('serviceModalTitle').textContent = id ? 'Modifier le service' : 'Ajouter un service';
+
+      if (id) {
+        const s = getServices().find(s => s.id === id);
+        if (s) {
+          document.getElementById('svc-name').value = s.name;
+          document.getElementById('svc-cat').value = s.cat;
+          document.getElementById('svc-desc').value = s.desc || '';
+          document.getElementById('svc-price').value = s.price;
+          document.getElementById('svc-pricemax').value = s.priceMax || '';
+          document.getElementById('svc-duration').value = s.duration || '';
+        }
+      } else {
+        document.getElementById('svc-name').value = '';
+        document.getElementById('svc-cat').value = 'femme';
+        document.getElementById('svc-desc').value = '';
+        document.getElementById('svc-price').value = '';
+        document.getElementById('svc-pricemax').value = '';
+        document.getElementById('svc-duration').value = '';
+      }
+
+      document.getElementById('serviceModal').classList.add('open');
+    }
+
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.remove('open');
+      editingServiceId = null;
+    }
+
+    function editService(id) { openServiceModal(id); }
+
+    function saveService() {
+      const name = document.getElementById('svc-name').value.trim();
+      const price = parseInt(document.getElementById('svc-price').value) || 0;
+
+      if (!name) { alert('Le nom du service est obligatoire.'); return; }
+
+      const services = getServices();
+      const data = {
+        name,
+        cat: document.getElementById('svc-cat').value,
+        desc: document.getElementById('svc-desc').value.trim(),
+        price,
+        priceMax: parseInt(document.getElementById('svc-pricemax').value) || price,
+        duration: document.getElementById('svc-duration').value.trim(),
+        icon: '✂️'
+      };
+
+      if (editingServiceId) {
+        const idx = services.findIndex(s => s.id === editingServiceId);
+        if (idx !== -1) { services[idx] = { ...services[idx], ...data }; }
+      } else {
+        data.id = Date.now();
+        services.push(data);
+      }
+
+      saveServices(services);
+      closeServiceModal();
+      refresh();
+      showToast(editingServiceId ? 'Service modifié' : 'Service ajouté');
+    }
+
+    function deleteService(id) {
+      if (!confirm('Supprimer ce service ?')) return;
+      saveServices(getServices().filter(s => s.id !== id));
+      refresh();
+      showToast('Service supprimé');
+    }
+
+    // ========== MESSAGES ==========
+    function renderMessages() {
+      const messages = getMessages();
+
+      if (messages.length === 0) {
+        document.getElementById('messagesTable').innerHTML = `
+          <div class="empty-state"><div class="empty-icon">✉️</div><h3>Aucun message</h3><p>Les messages du formulaire de contact apparaîtront ici.</p></div>
+        `;
+        return;
+      }
+
+      document.getElementById('messagesTable').innerHTML = `
+        <table>
+          <thead><tr><th>De</th><th>Contact</th><th>Sujet</th><th>Message</th><th>Date</th></tr></thead>
+          <tbody>${[...messages].reverse().map(m => `<tr>
+            <td><strong>${m.nom}</strong></td>
+            <td>${m.email}<br><small>${m.telephone || ''}</small></td>
+            <td>${m.sujet}</td>
+            <td style="max-width:250px;"><small>${m.message}</small></td>
+            <td>${formatDate(m.dateCreation)}</td>
+          </tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    function clearMessages() {
+      if (!confirm('Supprimer tous les messages ?')) return;
+      saveMessages([]);
+      refresh();
+      showToast('Messages supprimés');
+    }
+
+    // ========== SETTINGS ==========
+    function saveSettings() {
+      showToast('Paramètres enregistrés');
+    }
+
+    function resetAllData() {
+      if (!confirm('Êtes-vous sûr ? Cette action supprimera toutes les réservations et messages.')) return;
+      localStorage.removeItem('elegance_bookings');
+      localStorage.removeItem('elegance_messages');
+      refresh();
+      showToast('Données réinitialisées');
+    }
+
+    function loadDemoData() {
+      const demoBookings = [
+        { id:1001, nom:'Marie Nguema', telephone:'699 123 456', email:'marie@email.com', serviceId:1, serviceName:'Tresses africaines — 5 000 FCFA', date:'2025-07-15', heure:'09:00', notes:'Tresses collées avec rajouts', statut:'Confirmée', dateCreation:'2025-07-10T08:00:00Z' },
+        { id:1002, nom:'Paul Mbarga', telephone:'677 456 789', email:'paul@email.com', serviceId:11, serviceName:'Dégradé / Fade — 2 000 FCFA', date:'2025-07-15', heure:'10:30', notes:'Mid fade avec design', statut:'En attente', dateCreation:'2025-07-12T14:00:00Z' },
+        { id:1003, nom:'Amina Sow', telephone:'650 789 012', email:'amina@email.com', serviceId:3, serviceName:'Tissage complet — 10 000 FCFA', date:'2025-07-16', heure:'14:00', notes:'Mèches brésiliennes lisses', statut:'En attente', dateCreation:'2025-07-13T09:30:00Z' },
+        { id:1004, nom:'Jean Fotso', telephone:'691 234 567', email:'', serviceId:10, serviceName:'Coupe classique homme — 1 500 FCFA', date:'2025-07-14', heure:'11:00', notes:'', statut:'Terminée', dateCreation:'2025-07-11T07:00:00Z' },
+        { id:1005, nom:'Carine Bello', telephone:'674 567 890', email:'carine@email.com', serviceId:5, serviceName:'Coloration — 10 000 FCFA', date:'2025-07-17', heure:'15:30', notes:'Balayage miel', statut:'En attente', dateCreation:'2025-07-14T11:00:00Z' },
+        { id:1006, nom:'Yves Kamga', telephone:'655 111 222', email:'yves@email.com', serviceId:13, serviceName:'Dreadlocks homme — 5 000 FCFA', date:'2025-07-13', heure:'09:00', notes:'Entretien locks', statut:'Annulée', dateCreation:'2025-07-10T16:00:00Z' },
+      ];
+
+      const demoMessages = [
+        { id:2001, nom:'Sandrine Ateba', telephone:'699 333 444', email:'sandrine@email.com', sujet:'info', message:'Bonjour, est-ce que vous faites des extensions à clips ? Merci.', dateCreation:'2025-07-12T10:00:00Z' },
+        { id:2002, nom:'Michel Ndi', telephone:'', email:'michel@email.com', sujet:'partenariat', message:'Je suis fournisseur de produits capillaires et je souhaite vous proposer un partenariat.', dateCreation:'2025-07-14T15:30:00Z' },
+      ];
+
+      saveBookings([...getBookings(), ...demoBookings]);
+      saveMessages([...getMessages(), ...demoMessages]);
+      refresh();
+      showToast('Données de démonstration chargées');
+    }
+
+    // ========== TOAST ==========
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ========== REFRESH ALL ==========
+    function refresh() {
+      renderDashboard();
+      renderBookings();
+      renderServices();
+      renderMessages();
+    }
+
+    // ========== INIT ==========
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    refresh();
+  </script>
+</body>
+</html>

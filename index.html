@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Retro Afro | Yaoundé</title>
+  <meta name="description" content="Salon de coiffure mixte spécialisé dans les cheveux texturés, tresses, tissages et soins capillaires à Yaoundé, Cameroun.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS CUSTOM PROPERTIES
+       ============================================ */
+    :root {
+      --clr-primary: #6B3A2A;
+      --clr-primary-light: #8B5E3C;
+      --clr-primary-dark: #4A2518;
+      --clr-accent: #C4873B;
+      --clr-accent-light: #D4A76A;
+      --clr-cream: #FDF6EE;
+      --clr-cream-dark: #F0E4D4;
+      --clr-charcoal: #2C2420;
+      --clr-text: #3D3330;
+      --clr-text-light: #7A6E68;
+      --clr-white: #FFFFFF;
+      --clr-success: #2D6A4F;
+      --clr-error: #9B2226;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+
+      --shadow-sm: 0 1px 3px rgba(44,36,32,0.08);
+      --shadow-md: 0 4px 12px rgba(44,36,32,0.10);
+      --shadow-lg: 0 8px 30px rgba(44,36,32,0.12);
+      --shadow-xl: 0 16px 50px rgba(44,36,32,0.15);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--clr-text);
+      background: var(--clr-cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+       ============================================ */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--clr-charcoal);
+      line-height: 1.2;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--clr-text-light);
+      max-width: 600px;
+      font-weight: 300;
+    }
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(253, 246, 238, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(107, 58, 42, 0.08);
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .navbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--clr-accent);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--clr-text);
+      position: relative;
+      padding: 4px 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--clr-accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover { color: var(--clr-primary); }
+
+    .btn-nav {
+      background: var(--clr-primary);
+      color: var(--clr-white) !important;
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: var(--transition);
+    }
+
+    .btn-nav::after { display: none !important; }
+    .btn-nav:hover { background: var(--clr-primary-dark); transform: translateY(-1px); }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .menu-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--clr-charcoal);
+      transition: var(--transition);
+    }
+
+    /* ============================================
+       PAGE SECTIONS (hidden/shown via JS)
+       ============================================ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, var(--clr-cream) 0%, var(--clr-cream-dark) 50%, rgba(196, 135, 59, 0.08) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,135,59,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content { z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(107, 58, 42, 0.08);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--clr-primary);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--clr-success);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      color: var(--clr-accent);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--clr-text-light);
+      font-weight: 300;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+    }
+    .btn-primary:hover { background: var(--clr-primary-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .btn-outline {
+      border: 2px solid var(--clr-primary);
+      color: var(--clr-primary);
+    }
+    .btn-outline:hover { background: var(--clr-primary); color: var(--clr-white); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 480px;
+    }
+
+    .hero-img-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 3/4;
+      background: var(--clr-cream-dark);
+      position: relative;
+    }
+
+    .hero-img-card:nth-child(2) { margin-top: 40px; }
+
+    .hero-img-card .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--clr-primary-light), var(--clr-accent-light));
+      color: var(--clr-white);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(107,58,42,0.1);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+    }
+
+    .stat-item span {
+      font-size: 0.8rem;
+      color: var(--clr-text-light);
+      font-weight: 400;
+    }
+
+    /* ============================================
+       SERVICES SECTION
+       ============================================ */
+    .services-page { padding-top: 120px; }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .services-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .services-categories {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1.5px solid var(--clr-cream-dark);
+      background: var(--clr-white);
+      color: var(--clr-text);
+      transition: var(--transition);
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      border-color: var(--clr-primary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .service-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(107,58,42,0.06);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--clr-accent);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(196,135,59,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--clr-text-light);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .service-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--clr-cream-dark);
+    }
+
+    .price-tag {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+    }
+
+    .price-tag small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--clr-text-light);
+    }
+
+    .duration-tag {
+      font-size: 0.8rem;
+      color: var(--clr-text-light);
+      background: var(--clr-cream);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ============================================
+       BOOKING SECTION
+       ============================================ */
+    .booking-page { padding-top: 120px; min-height: 100vh; }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .booking-info {
+      position: sticky;
+      top: 100px;
+    }
+
+    .booking-info h2 {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .booking-info p {
+      color: var(--clr-text-light);
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    .booking-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .booking-feature {
+      display: flex;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .booking-feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(196,135,59,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .booking-feature h4 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--clr-charcoal);
+    }
+
+    .booking-feature span {
+      font-size: 0.85rem;
+      color: var(--clr-text-light);
+      font-weight: 300;
+    }
+
+    .booking-form-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(107,58,42,0.06);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--clr-charcoal);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--clr-cream-dark);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--clr-text);
+      background: var(--clr-cream);
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--clr-accent);
+      background: var(--clr-white);
+      box-shadow: 0 0 0 3px rgba(196,135,59,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 8px;
+    }
+
+    .form-submit:hover {
+      background: var(--clr-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--clr-text-light);
+      margin-top: 16px;
+    }
+
+    /* ============================================
+       ABOUT SECTION
+       ============================================ */
+    .about-page { padding-top: 120px; }
+
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--clr-primary-light), var(--clr-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--clr-white);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--clr-accent);
+      color: var(--clr-white);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-accent-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .about-accent-box span {
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+
+    .about-text h2 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--clr-text-light);
+      font-weight: 300;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+      margin-bottom: 80px;
+    }
+
+    .value-card {
+      background: var(--clr-white);
+      padding: 32px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .value-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .value-card p {
+      font-size: 0.9rem;
+      color: var(--clr-text-light);
+      font-weight: 300;
+    }
+
+    /* ============================================
+       CONTACT SECTION
+       ============================================ */
+    .contact-page { padding-top: 120px; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 48px;
+      margin-bottom: 80px;
+    }
+
+    .contact-details {
+      padding: 40px;
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      border-radius: var(--radius-lg);
+    }
+
+    .contact-details h2 {
+      font-size: 2rem;
+      color: var(--clr-white);
+      margin-bottom: 12px;
+    }
+
+    .contact-details > p {
+      font-weight: 300;
+      opacity: 0.8;
+      margin-bottom: 36px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-item p {
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    .contact-hours {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .contact-hours h3 {
+      color: var(--clr-white);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .hours-row span:first-child { opacity: 0.7; }
+
+    .contact-form-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: var(--clr-charcoal);
+      color: var(--clr-white);
+      padding: 60px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      opacity: 0.7;
+      line-height: 1.7;
+    }
+
+    .footer h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .footer ul li { margin-bottom: 10px; }
+
+    .footer ul li a {
+      font-size: 0.9rem;
+      font-weight: 300;
+      opacity: 0.7;
+      transition: var(--transition);
+    }
+
+    .footer ul li a:hover { opacity: 1; color: var(--clr-accent); }
+
+    .footer-contact-info p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    /* ============================================
+       TOAST NOTIFICATION
+       ============================================ */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--clr-success);
+      color: var(--clr-white);
+      padding: 16px 24px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error { background: var(--clr-error); }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--clr-cream);
+        padding: 24px;
+        gap: 16px;
+        box-shadow: var(--shadow-lg);
+        border-bottom: 1px solid var(--clr-cream-dark);
+      }
+      .menu-toggle { display: flex; }
+
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 36px; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { display: none; }
+      .hero-stats { justify-content: center; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .booking-layout { grid-template-columns: 1fr; }
+      .booking-info { position: static; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .about-hero { grid-template-columns: 1fr; }
+      .about-visual { order: -1; }
+
+      .contact-layout { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-stats { flex-direction: column; gap: 16px; align-items: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#accueil" class="logo">Élégance <span>Mixte</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#accueil" class="active" data-page="accueil">Accueil</a>
+        <a href="#services" data-page="services">Services</a>
+        <a href="#a-propos" data-page="about">À propos</a>
+        <a href="#contact" data-page="contact">Contact</a>
+        <a href="#reservation" data-page="booking" class="btn-nav">Réserver</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       PAGE: ACCUEIL
+       ============================================ -->
+  <section class="page active" id="page-accueil">
+    <div class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">Ouvert aujourd'hui — 8h à 20h</div>
+          <h1>Votre beauté,<br>notre <em>expertise</em></h1>
+          <p class="hero-desc">
+            Salon de coiffure mixte spécialisé dans les cheveux texturés, naturels et métissés.
+            Tresses, tissages, coupes et soins capillaires au cœur de Yaoundé.
+          </p>
+          <div class="hero-actions">
+            <a href="#reservation" class="btn btn-primary" data-page="booking">
+              ✦ Prendre rendez-vous
+            </a>
+            <a href="#services" class="btn btn-outline" data-page="services">
+              Nos services →
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>500+</strong>
+              <span>Clients satisfaits</span>
+            </div>
+            <div class="stat-item">
+              <strong>15+</strong>
+              <span>Services proposés</span>
+            </div>
+            <div class="stat-item">
+              <strong>5★</strong>
+              <span>Note moyenne</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-grid">
+            <div class="hero-img-card">
+              <div class="img-placeholder">✂</div>
+            </div>
+            <div class="hero-img-card">
+              <div class="img-placeholder">💇‍♀</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick services preview -->
+    <div style="padding: 80px 0; background: var(--clr-white);">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 48px;">
+          <div class="section-label">Nos spécialités</div>
+          <h2 class="section-title">Un savoir-faire adapté à chaque texture</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">
+            Des soins personnalisés pour cheveux crépus, bouclés, frisés, lisses et métissés.
+          </p>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+          <div class="value-card">
+            <div class="value-icon">✂️</div>
+            <h3>Coupes</h3>
+            <p>Coupes femmes, hommes et enfants adaptées à votre type de cheveu</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💆‍♀️</div>
+            <h3>Tresses & Tissages</h3>
+            <p>Tresses traditionnelles, box braids, cornrows et tissages de qualité</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🎨</div>
+            <h3>Coloration</h3>
+            <p>Mèches, balayage et couleurs complètes pour toutes les textures</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🧴</div>
+            <h3>Soins capillaires</h3>
+            <p>Traitements en profondeur, hydratation et soins kératine</p>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top: 40px;">
+          <a href="#services" class="btn btn-outline" data-page="services">Voir tous les services →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Band -->
+    <div style="background: var(--clr-primary); padding: 60px 0; text-align: center;">
+      <div class="container">
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem,3vw,2.5rem); color: var(--clr-white); margin-bottom: 12px;">
+          Prêt(e) à sublimer vos cheveux ?
+        </h2>
+        <p style="color: rgba(255,255,255,0.7); font-weight: 300; margin-bottom: 28px;">
+          Réservez votre créneau en quelques clics. Première visite ? Bénéficiez de -10% sur votre prestation.
+        </p>
+        <a href="#reservation" class="btn" data-page="booking"
+           style="background: var(--clr-accent); color: var(--clr-white);">
+          ✦ Réserver maintenant
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PAGE: SERVICES
+       ============================================ -->
+  <section class="page services-page" id="page-services">
+    <div class="container">
+      <div class="services-header">
+        <div class="section-label">Nos prestations</div>
+        <h2 class="section-title">Services & Tarifs</h2>
+        <p class="section-subtitle">
+          Des prestations professionnelles adaptées à tous les types de cheveux, avec des produits de qualité.
+        </p>
+      </div>
+
+      <div class="services-categories">
+        <button class="cat-btn active" data-filter="all">Tout</button>
+        <button class="cat-btn" data-filter="femme">Coiffure Femme</button>
+        <button class="cat-btn" data-filter="homme">Coiffure Homme</button>
+        <button class="cat-btn" data-filter="enfant">Enfants</button>
+        <button class="cat-btn" data-filter="soins">Soins</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <!-- Services are injected by JavaScript -->
+      </div>
+
+      <div style="text-align: center; padding: 40px 0 80px;">
+        <p style="color: var(--clr-text-light); font-weight: 300; margin-bottom: 20px;">
+          Les tarifs peuvent varier selon la longueur et l'épaisseur des cheveux.
+        </p>
+        <a href="#reservation" class="btn btn-primary" data-page="booking">
+          ✦ Réserver une prestation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PAGE: RÉSERVATION
+       ============================================ -->
+  <section class="page booking-page" id="page-booking">
+    <div class="container">
+      <div class="booking-layout">
+        <div class="booking-info">
+          <div class="section-label">Réservation</div>
+          <h2>Prenez rendez-vous en ligne</h2>
+          <p>Choisissez votre prestation, sélectionnez un créneau et nous vous confirmons votre rendez-vous.</p>
+
+          <div class="booking-features">
+            <div class="booking-feature">
+              <div class="booking-feature-icon">📅</div>
+              <div>
+                <h4>Confirmation rapide</h4>
+                <span>Réponse sous 30 minutes pendant les heures d'ouverture</span>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <div class="booking-feature-icon">💳</div>
+              <div>
+                <h4>Paiement sur place</h4>
+                <span>Cash, Orange Money ou MTN Mobile Money acceptés</span>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <div class="booking-feature-icon">🔄</div>
+              <div>
+                <h4>Annulation flexible</h4>
+                <span>Annulation gratuite jusqu'à 2h avant le rendez-vous</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-card">
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bk-nom">Nom complet *</label>
+                <input type="text" id="bk-nom" name="nom" required placeholder="Ex: Marie Nguema">
+              </div>
+              <div class="form-group">
+                <label for="bk-tel">Téléphone *</label>
+                <input type="tel" id="bk-tel" name="telephone" required placeholder="6XX XXX XXX">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-email">Email</label>
+              <input type="email" id="bk-email" name="email" placeholder="votre@email.com">
+            </div>
+
+            <div class="form-group">
+              <label for="bk-service">Service souhaité *</label>
+              <select id="bk-service" name="service" required>
+                <option value="">— Choisir une prestation —</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bk-date">Date souhaitée *</label>
+                <input type="date" id="bk-date" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="bk-heure">Heure préférée *</label>
+                <select id="bk-heure" name="heure" required>
+                  <option value="">— Heure —</option>
+                  <option>08:00</option>
+                  <option>08:30</option>
+                  <option>09:00</option>
+                  <option>09:30</option>
+                  <option>10:00</option>
+                  <option>10:30</option>
+                  <option>11:00</option>
+                  <option>11:30</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                  <option>13:30</option>
+                  <option>14:00</option>
+                  <option>14:30</option>
+                  <option>15:00</option>
+                  <option>15:30</option>
+                  <option>16:00</option>
+                  <option>16:30</option>
+                  <option>17:00</option>
+                  <option>17:30</option>
+                  <option>18:00</option>
+                  <option>18:30</option>
+                  <option>19:00</option>
+                  <option>19:30</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-notes">Notes supplémentaires</label>
+              <textarea id="bk-notes" name="notes" rows="3" placeholder="Précisions sur la coiffure souhaitée, allergies, etc."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Confirmer la réservation</button>
+            <p class="form-note">Vous recevrez une confirmation par téléphone ou email.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PAGE: À PROPOS
+       ============================================ -->
+  <section class="page about-page" id="page-about">
+    <div class="container">
+      <div class="about-hero">
+        <div class="about-visual">
+          <div class="about-img-main">💇‍♀️</div>
+          <div class="about-accent-box">
+            <strong>2025</strong>
+            <span>Année de création</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-label">Notre histoire</div>
+          <h2>Sublimer la beauté naturelle camerounaise</h2>
+          <p>
+            Salon Retro Afro est né d'une conviction simple : chaque type de cheveu mérite un soin expert et personnalisé. Fondé à Yaoundé, notre salon réunit des coiffeurs et coiffeuses formés aux techniques adaptées aux cheveux texturés, naturels, défrisés et métissés.
+          </p>
+          <p>
+            Nous croyons que la beauté ne devrait pas être un luxe. C'est pourquoi nous proposons des prestations de qualité professionnelle à des prix accessibles, dans un cadre accueillant et moderne.
+          </p>
+          <p>
+            Notre équipe est passionnée par l'art de la coiffure et s'engage à utiliser des produits respectueux de vos cheveux et de votre santé.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div class="section-label">Nos valeurs</div>
+        <h2 class="section-title">Ce qui nous distingue</h2>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <h3>Produits naturels</h3>
+          <p>Nous privilégions des produits à base d'ingrédients naturels, adaptés aux cheveux africains et métissés.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>Écoute & conseil</h3>
+          <p>Chaque client bénéficie d'une consultation personnalisée pour trouver le style qui lui correspond.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎓</div>
+          <h3>Formation continue</h3>
+          <p>Notre équipe se forme régulièrement aux nouvelles tendances et techniques de coiffure.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🧼</div>
+          <h3>Hygiène stricte</h3>
+          <p>Matériel stérilisé, serviettes propres et espace de travail désinfecté entre chaque client.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PAGE: CONTACT
+       ============================================ -->
+  <section class="page contact-page" id="page-contact">
+    <div class="container">
+      <div style="text-align:center; margin-bottom: 48px;">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Restons en contact</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Une question ? Un renseignement ? N'hésitez pas à nous écrire ou à passer nous voir.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-details">
+          <h2>Nos coordonnées</h2>
+          <p>Nous sommes à votre écoute du lundi au samedi.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Adresse</h4>
+              <p>Quartier Biyem-assi, Rue 1.234<br>Yaoundé, Cameroun</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Téléphone</h4>
+              <p>+237 672 008 984</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>carly.nasir1826@carpkingdom.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <h4>WhatsApp</h4>
+              <p>+237 672 008 984</p>
+            </div>
+          </div>
+
+          <div class="contact-hours">
+            <h3>Horaires d'ouverture</h3>
+            <div class="hours-row"><span>Lundi – Vendredi</span><span>08h00 – 20h00</span></div>
+            <div class="hours-row"><span>Samedi</span><span>08h00 – 21h00</span></div>
+            <div class="hours-row"><span>Dimanche</span><span>Fermé</span></div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Envoyez-nous un message</h3>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ct-nom">Nom complet *</label>
+                <input type="text" id="ct-nom" required placeholder="Votre nom">
+              </div>
+              <div class="form-group">
+                <label for="ct-tel">Téléphone</label>
+                <input type="tel" id="ct-tel" placeholder="6XX XXX XXX">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ct-email">Email *</label>
+              <input type="email" id="ct-email" required placeholder="votre@email.com">
+            </div>
+            <div class="form-group">
+              <label for="ct-sujet">Sujet</label>
+              <select id="ct-sujet">
+                <option value="info">Demande d'informations</option>
+                <option value="rdv">Question sur un rendez-vous</option>
+                <option value="reclamation">Réclamation</option>
+                <option value="partenariat">Partenariat</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ct-message">Message *</label>
+              <textarea id="ct-message" rows="5" required placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Élégance <span>Mixte</span></div>
+          <p>Salon de coiffure mixte spécialisé dans les cheveux texturés à Yaoundé, Cameroun. Expertise, qualité et accessibilité.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#accueil" data-page="accueil">Accueil</a></li>
+            <li><a href="#services" data-page="services">Services</a></li>
+            <li><a href="#a-propos" data-page="about">À propos</a></li>
+            <li><a href="#contact" data-page="contact">Contact</a></li>
+            <li><a href="#reservation" data-page="booking">Réservation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services" data-page="services">Coiffure Femme</a></li>
+            <li><a href="#services" data-page="services">Coiffure Homme</a></li>
+            <li><a href="#services" data-page="services">Tresses & Tissages</a></li>
+            <li><a href="#services" data-page="services">Soins capillaires</a></li>
+            <li><a href="#services" data-page="services">Coiffure Enfants</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-contact-info">
+            <p>📍 Quartier Biyem-assi, Yaoundé</p>
+            <p>📞 +237 672 008 984</p>
+            <p>✉️ carly.nasir1826@carpkingdom.com</p>
+            <p>🕐 Lun-Ven: 8h-20h | Sam: 8h-21h</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Salon Retro Afro — Tous droits réservés</span>
+        <span>Projet tutoré YSEM 2025-2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script>
+    // ========== SERVICE DATA ==========
+    const SERVICES = [
+      // COIFFURE FEMME
+      { id: 1,  cat: 'femme', name: 'Tresses africaines', desc: 'Tresses collées, nattes, vanilles et styles traditionnels camerounais.', price: 5000,  priceMax: 15000, duration: '2h – 4h',  icon: '💫' },
+      { id: 2,  cat: 'femme', name: 'Box braids', desc: 'Tresses individuelles avec mèches synthétiques ou naturelles.', price: 15000, priceMax: 35000, duration: '4h – 7h',  icon: '✨' },
+      { id: 3,  cat: 'femme', name: 'Tissage complet', desc: 'Pose de tissage sur tresses fermées, mèches brésiliennes ou indiennes.', price: 10000, priceMax: 50000, duration: '2h – 4h',  icon: '👑' },
+      { id: 4,  cat: 'femme', name: 'Défrisage', desc: 'Lissage chimique avec produits professionnels adaptés à votre texture.', price: 8000,  priceMax: 15000, duration: '1h30 – 2h', icon: '🪮' },
+      { id: 5,  cat: 'femme', name: 'Coloration', desc: 'Couleur complète, mèches ou balayage pour tous types de cheveux.', price: 10000, priceMax: 25000, duration: '1h30 – 3h', icon: '🎨' },
+      { id: 6,  cat: 'femme', name: 'Coupe femme', desc: 'Coupe stylée, dégradée ou géométrique avec brushing.', price: 3000,  priceMax: 8000,  duration: '45min – 1h', icon: '✂️' },
+      { id: 7,  cat: 'femme', name: 'Brushing / Lissage', desc: 'Brushing professionnel ou lissage au fer pour un fini lisse et brillant.', price: 3000,  priceMax: 7000,  duration: '45min – 1h30', icon: '💨' },
+      { id: 8,  cat: 'femme', name: 'Cornrows / Tresses plaquées', desc: 'Tresses collées avec ou sans rajouts, motifs personnalisés.', price: 5000,  priceMax: 20000, duration: '1h30 – 3h', icon: '🌟' },
+      { id: 9,  cat: 'femme', name: 'Crochet braids', desc: 'Pose de mèches au crochet pour un résultat naturel et rapide.', price: 8000,  priceMax: 20000, duration: '2h – 3h',  icon: '🧶' },
+
+      // COIFFURE HOMME
+      { id: 10, cat: 'homme', name: 'Coupe classique homme', desc: 'Coupe traditionnelle avec tondeuse et ciseaux, finition soignée.', price: 1500,  priceMax: 3000,  duration: '30min',   icon: '💈' },
+      { id: 11, cat: 'homme', name: 'Dégradé / Fade', desc: 'Dégradé américain, low fade, mid fade ou high fade selon votre style.', price: 2000,  priceMax: 5000,  duration: '45min',   icon: '📐' },
+      { id: 12, cat: 'homme', name: 'Barbe & moustache', desc: 'Taille, rasage ou entretien de barbe avec serviette chaude.', price: 1000,  priceMax: 3000,  duration: '20min – 30min', icon: '🧔' },
+      { id: 13, cat: 'homme', name: 'Dreadlocks homme', desc: 'Création, entretien ou restructuration de locks.', price: 5000,  priceMax: 15000, duration: '1h – 3h',  icon: '🦁' },
+      { id: 14, cat: 'homme', name: 'Coloration homme', desc: 'Couleur, mèches ou décoloration pour cheveux courts.', price: 5000,  priceMax: 10000, duration: '45min – 1h', icon: '🎨' },
+
+      // ENFANTS
+      { id: 15, cat: 'enfant', name: 'Coupe enfant', desc: 'Coupe adaptée aux enfants (garçons et filles) dans un cadre bienveillant.', price: 1000, priceMax: 2500, duration: '20min – 30min', icon: '👧' },
+      { id: 16, cat: 'enfant', name: 'Tresses enfant', desc: 'Tresses douces et protectrices pour les cheveux fragiles des enfants.', price: 3000, priceMax: 8000, duration: '1h – 2h', icon: '🎀' },
+
+      // SOINS
+      { id: 17, cat: 'soins', name: 'Soin en profondeur', desc: 'Masque nourrissant et hydratant pour cheveux secs ou abîmés.', price: 5000,  priceMax: 10000, duration: '45min – 1h', icon: '🧴' },
+      { id: 18, cat: 'soins', name: 'Traitement kératine', desc: 'Lissage à la kératine pour des cheveux lisses et brillants pendant 3 mois.', price: 15000, priceMax: 30000, duration: '2h – 3h', icon: '💎' },
+      { id: 19, cat: 'soins', name: 'Diagnostic capillaire', desc: 'Analyse de vos cheveux et recommandations personnalisées gratuites.', price: 0, priceMax: 0, duration: '15min', icon: '🔬' },
+      { id: 20, cat: 'soins', name: 'Shampoing & soin', desc: 'Lavage professionnel avec shampoing adapté et après-shampoing.', price: 2000,  priceMax: 4000, duration: '30min', icon: '🚿' },
+    ];
+
+    // ========== NAVIGATION & ROUTING ==========
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+      const page = document.getElementById('page-' + pageId);
+      if (page) {
+        page.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const activeLink = document.querySelector(`[data-page="${pageId}"]`);
+      if (activeLink) activeLink.classList.add('active');
+
+      // Close mobile menu
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // Handle all navigation clicks
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('[data-page]');
+      if (link) {
+        e.preventDefault();
+        navigateTo(link.dataset.page);
+      }
+    });
+
+    // Mobile menu toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ========== RENDER SERVICES ==========
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = filter === 'all' ? SERVICES : SERVICES.filter(s => s.cat === filter);
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="service-card" data-cat="${s.cat}">
+          <div class="service-icon">${s.icon}</div>
+          <h3>${s.name}</h3>
+          <p>${s.desc}</p>
+          <div class="service-price">
+            <div class="price-tag">
+              ${s.price === 0 ? 'Gratuit' : formatPrice(s.price) + (s.priceMax > s.price ? ' – ' + formatPrice(s.priceMax) : '')}
+              ${s.price > 0 ? '<small> FCFA</small>' : ''}
+            </div>
+            <div class="duration-tag">⏱ ${s.duration}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function formatPrice(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    // Category filter buttons
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderServices(this.dataset.filter);
+      });
+    });
+
+    // ========== POPULATE BOOKING FORM ==========
+    function populateServiceSelect() {
+      const select = document.getElementById('bk-service');
+      const categories = { femme: 'Coiffure Femme', homme: 'Coiffure Homme', enfant: 'Enfants', soins: 'Soins Capillaires' };
+
+      Object.entries(categories).forEach(([key, label]) => {
+        const group = document.createElement('optgroup');
+        group.label = label;
+        SERVICES.filter(s => s.cat === key).forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = `${s.name} — ${s.price === 0 ? 'Gratuit' : formatPrice(s.price) + ' FCFA'}`;
+          group.appendChild(opt);
+        });
+        select.appendChild(group);
+      });
+
+      // Set min date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bk-date').setAttribute('min', today);
+    }
+
+    // ========== BOOKING FORM SUBMIT ==========
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = {
+        id: Date.now(),
+        nom: document.getElementById('bk-nom').value,
+        telephone: document.getElementById('bk-tel').value,
+        email: document.getElementById('bk-email').value,
+        serviceId: parseInt(document.getElementById('bk-service').value),
+        serviceName: document.getElementById('bk-service').options[document.getElementById('bk-service').selectedIndex].textContent,
+        date: document.getElementById('bk-date').value,
+        heure: document.getElementById('bk-heure').value,
+        notes: document.getElementById('bk-notes').value,
+        statut: 'En attente',
+        dateCreation: new Date().toISOString()
+      };
+
+      // Save to localStorage
+      const bookings = JSON.parse(localStorage.getItem('elegance_bookings') || '[]');
+      bookings.push(formData);
+      localStorage.setItem('elegance_bookings', JSON.stringify(bookings));
+
+      showToast('Réservation enregistrée ! Nous vous contacterons pour confirmer.');
+      this.reset();
+    });
+
+    // ========== CONTACT FORM ==========
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const message = {
+        id: Date.now(),
+        nom: document.getElementById('ct-nom').value,
+        telephone: document.getElementById('ct-tel').value,
+        email: document.getElementById('ct-email').value,
+        sujet: document.getElementById('ct-sujet').value,
+        message: document.getElementById('ct-message').value,
+        dateCreation: new Date().toISOString()
+      };
+
+      const messages = JSON.parse(localStorage.getItem('elegance_messages') || '[]');
+      messages.push(message);
+      localStorage.setItem('elegance_messages', JSON.stringify(messages));
+
+      showToast('Message envoyé ! Nous vous répondrons dans les plus brefs délais.');
+      this.reset();
+    });
+
+    // ========== TOAST ==========
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'toast' + (isError ? ' error' : '');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // ========== INIT ==========
+    renderServices();
+    populateServiceSelect();
+  </script>
+</body>
+</html>
